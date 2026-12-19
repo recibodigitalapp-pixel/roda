@@ -62,13 +62,14 @@
     .map { position: absolute; inset: 0; width: 100%; height: 100%; }
     .preview-label { position: relative; align-self: flex-start; margin-bottom: 18px; padding: 5px 10px; border: 1px solid #53677b; border-radius: 100px; color: #d2dce9; background: #172638; font-size: .75rem; font-weight: 700; }
     .notice {
-      position: relative; width: 100%; padding: 17px 19px; border: 1px solid #475c71;
-      border-radius: 18px; background: #111c2b; box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+      position: relative; width: 100%; padding: 10px 16px; border: 2px solid var(--mint);
+      border-radius: 15px; background: #182332; box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
     }
-    .notice-app { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; color: var(--muted); font-size: .8rem; font-weight: 650; }
-    .notice-app svg { width: 24px; height: 24px; color: var(--mint); }
-    .notice-title { margin: 0 0 3px; font-size: clamp(1.18rem, 2.3vw, 1.55rem); line-height: 1.25; font-weight: 850; letter-spacing: -.035em; }
-    .notice-detail { margin: 0; color: #a9e9cf; font-size: clamp(.9rem, 1.6vw, 1.04rem); font-weight: 650; }
+    .notice-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; font-weight: 800; }
+    .notice-close { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #293748; font-size: 1.15rem; }
+    .notice-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid #334052; color: var(--muted); font-size: .8rem; }
+    .notice-row strong { color: var(--text); font-size: clamp(.9rem, 1.7vw, 1.1rem); text-align: right; }
+    .notice-row .net { color: var(--mint); }
     .section { padding: 42px 0 52px; border-top: 1px solid var(--line); }
     .section h2 { margin-bottom: 8px; font-size: clamp(1.75rem, 3.3vw, 2.55rem); line-height: 1.18; letter-spacing: -.045em; }
     .section-intro { margin-bottom: 25px; color: var(--muted); }
@@ -135,7 +136,7 @@
       <div>
         <p class="eyebrow">Assistente do motorista</p>
         <h1 id="hero-title">Avisos de corrida no <span>seu Android.</span></h1>
-        <p class="intro">O Roda Certa lê as ofertas visíveis no Uber Driver e mostra uma notificação quando o valor da corrida passa de R$ 80,00.</p>
+        <p class="intro">O Roda Certa lê as ofertas visíveis no Uber Driver e mostra um painel com o tempo, a distância e os valores da corrida.</p>
         <a class="download" href="./RodaCerta-debug.apk" download>
           <svg aria-hidden="true"><use href="#download-icon"/></svg>
           Baixar Roda Certa
@@ -156,20 +157,19 @@
           <circle cx="69" cy="314" r="9" fill="#55d6a3" stroke="#102331" stroke-width="4"/>
           <circle cx="414" cy="67" r="9" fill="#55d6a3" stroke="#102331" stroke-width="4"/>
         </svg>
-        <div class="preview-label">Exemplo de notificação</div>
+        <div class="preview-label">Exemplo do painel</div>
         <div class="notice">
-          <div class="notice-app">
-            <svg aria-hidden="true"><use href="#wheel"/></svg>
-            Roda Certa
-          </div>
-          <p class="notice-title">PEGAR CORRIDA</p>
-          <p class="notice-detail">R$ 112,50 · 25 minutos · 12,00 km</p>
+          <div class="notice-title">PEGAR CORRIDA <span class="notice-close" aria-hidden="true">×</span></div>
+          <div class="notice-row">Tempo total: <strong>1H e 30m</strong></div>
+          <div class="notice-row">KM total: <strong>30,00 km</strong></div>
+          <div class="notice-row">Valor líquido da corrida: <strong class="net">R$ 85,50</strong></div>
+          <div class="notice-row">Média por km: <strong>R$ 3,60 por km</strong></div>
         </div>
       </div>
     </section>
     <section class="section" aria-labelledby="features-title">
       <h2 id="features-title">O que o app faz</h2>
-      <p class="section-intro">Um aviso rápido para acompanhar as ofertas do Uber Driver.</p>
+      <p class="section-intro">Um painel sobre a oferta reconhecida no Uber Driver.</p>
       <div class="features">
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">
@@ -182,15 +182,15 @@
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 20a3 3 0 0 0 6 0"/></svg>
           </div>
-          <h3>Avisa acima de R$ 80</h3>
-          <p>Envia uma notificação no Android quando reconhece uma corrida com valor superior a R$ 80,00.</p>
+          <h3>Calcula os valores</h3>
+          <p>Mostra o tempo e a distância totais, a média por km e o valor líquido estimado com o custo por km configurado.</p>
         </article>
         <article class="feature">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7z"/></svg>
           </div>
           <h3>Destaca acima de R$ 100</h3>
-          <p>Para ofertas superiores a R$ 100,00, o aviso aparece com o título “PEGAR CORRIDA”.</p>
+          <p>Para ofertas superiores a R$ 100,00, o painel aparece com o título “PEGAR CORRIDA”.</p>
         </article>
       </div>
     </section>
@@ -199,12 +199,12 @@
         <h2 id="setup-title">Como começar</h2>
         <ol>
           <li>Baixe e instale o APK no seu Android.</li>
-          <li>Abra o Roda Certa e ative a acessibilidade e as notificações solicitadas.</li>
+          <li>Abra o Roda Certa e ative o serviço de acessibilidade solicitado.</li>
           <li>Deixe o Uber Driver visível para que o app possa ler as ofertas.</li>
         </ol>
       </div>
     </section>
   </main>
-  <footer class="wrap">Roda Certa · A exibição dos avisos depende das permissões e configurações do Android.</footer>
+  <footer class="wrap">Roda Certa · A leitura das ofertas depende da acessibilidade e dos dados visíveis no Uber Driver.</footer>
 </body>
 </html>
