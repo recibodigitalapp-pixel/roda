@@ -3,15 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Roda Certa</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Baixe o Roda Certa para Android e receba avisos sobre ofertas de maior valor no Uber Driver.">
+  <title>Roda Certa | Download para Android</title>
   <style>
-    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #0b1220; color: #55d6a3; }
-    body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
-    a { color: inherit; font-size: clamp(1.8rem, 8vw, 3rem); font-weight: 700; text-decoration: none; }
-    a:hover, a:focus-visible { text-decoration: underline; }
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #141f30;
+      --line: #29374a;
+      --text: #f5f8fc;
+      --muted: #b3c0d2;
+      --mint: #55d6a3;
+      --mint-light: #8debc4;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      color: var(--text);
+      background: radial-gradient(ellipse at 85% 0%, #203750 0%, transparent 38rem), var(--bg);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    header { border-bottom: 1px solid rgba(179, 192, 210, .16); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.28rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-icon { width: 40px; height: 40px; flex: none; color: var(--mint); }
+    .platform { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .86rem; font-weight: 600; }
+    .platform svg { width: 17px; height: 17px; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 6vw, 80px); padding-block: clamp(54px, 8vw, 104px); }
+    .eyebrow { margin: 0 0 16px; color: var(--mint); font-size: .78rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 20px; font-size: clamp(2.65rem, 5.7vw, 4.75rem); letter-spacing: -.065em; line-height: 1.04; }
+    h1 span { color: var(--mint); }
+    .intro { max-width: 530px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.04rem, 1.7vw, 1.22rem); }
+    .download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+      min-height: 58px; padding: 13px 25px; border: 1px solid #8cebc4; border-radius: 14px;
+      background: linear-gradient(135deg, var(--mint-light), var(--mint));
+      color: #08251a; font-weight: 800; font-size: 1.08rem; text-decoration: none;
+      box-shadow: 0 9px 25px rgba(85, 214, 163, .22);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .download:hover { transform: translateY(-2px); box-shadow: 0 13px 30px rgba(85, 214, 163, .32); }
+    .download svg { width: 22px; height: 22px; flex: none; }
+    .file-note { margin: 12px 0 0; color: var(--muted); font-size: .86rem; }
+    .preview {
+      position: relative; overflow: hidden; min-height: 326px; aspect-ratio: 1.28;
+      display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 3vw, 34px);
+      border: 1px solid #344b61; border-radius: 26px;
+      background: #182a3b; box-shadow: 0 24px 60px rgba(0, 0, 0, .24);
+    }
+    .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .preview-label { position: relative; align-self: flex-start; margin-bottom: 18px; padding: 5px 10px; border: 1px solid #53677b; border-radius: 100px; color: #d2dce9; background: #172638; font-size: .75rem; font-weight: 700; }
+    .notice {
+      position: relative; width: 100%; padding: 17px 19px; border: 1px solid #475c71;
+      border-radius: 18px; background: #111c2b; box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+    }
+    .notice-app { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; color: var(--muted); font-size: .8rem; font-weight: 650; }
+    .notice-app svg { width: 24px; height: 24px; color: var(--mint); }
+    .notice-title { margin: 0 0 3px; font-size: clamp(1.18rem, 2.3vw, 1.55rem); line-height: 1.25; font-weight: 850; letter-spacing: -.035em; }
+    .notice-detail { margin: 0; color: #a9e9cf; font-size: clamp(.9rem, 1.6vw, 1.04rem); font-weight: 650; }
+    .section { padding: 42px 0 52px; border-top: 1px solid var(--line); }
+    .section h2 { margin-bottom: 8px; font-size: clamp(1.75rem, 3.3vw, 2.55rem); line-height: 1.18; letter-spacing: -.045em; }
+    .section-intro { margin-bottom: 25px; color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feature { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: rgba(20, 31, 48, .88); }
+    .feature-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 17px; border: 1px solid #365d53; border-radius: 13px; color: var(--mint); background: #18362f; }
+    .feature-icon svg { width: 23px; height: 23px; }
+    .feature h3 { margin-bottom: 7px; font-size: 1.13rem; line-height: 1.3; }
+    .feature p { margin-bottom: 0; color: var(--muted); font-size: .96rem; }
+    .setup { display: grid; grid-template-columns: .7fr 1.3fr; gap: 28px; padding: clamp(22px, 4vw, 36px); border: 1px solid #315345; border-radius: 20px; background: linear-gradient(120deg, #142a27, #152233); }
+    .setup h2 { margin: 0; }
+    .setup ol { margin: 0; padding-left: 1.45rem; color: var(--muted); }
+    .setup li { padding-left: 4px; }
+    .setup li + li { margin-top: 7px; }
+    .setup li::marker { color: var(--mint); font-weight: 800; }
+    footer { padding: 0 0 32px; color: #a1afc2; font-size: .84rem; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 540px); }
+      .topbar { min-height: 64px; }
+      .brand-icon { width: 34px; height: 34px; }
+      .brand { font-size: 1.12rem; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 42px; }
+      .preview { min-height: 250px; aspect-ratio: 1.45; }
+      .features, .setup { grid-template-columns: 1fr; }
+      .setup { gap: 16px; }
+      .section { padding: 32px 0; }
+    }
+    @media (max-width: 390px) {
+      .platform { font-size: .75rem; }
+      .download { width: 100%; }
+      .preview { min-height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <a href="RodaCerta-debug.apk" download>download roda certa</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wheel" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <path d="M10 30l5-4m23 4l-5-4M24 40v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      <text x="24" y="28" text-anchor="middle" fill="currentColor" font-family="Arial, sans-serif" font-weight="700" font-size="13">R$</text>
+    </symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg class="brand-icon" aria-hidden="true"><use href="#wheel"/></svg>
+        <span>Roda Certa</span>
+      </div>
+      <span class="platform">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Para Android
+      </span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Assistente do motorista</p>
+        <h1 id="hero-title">Avisos de corrida no <span>seu Android.</span></h1>
+        <p class="intro">O Roda Certa lê as ofertas visíveis no Uber Driver e mostra uma notificação quando o valor da corrida passa de R$ 80,00.</p>
+        <a class="download" href="./RodaCerta-debug.apk" download>
+          <svg aria-hidden="true"><use href="#download-icon"/></svg>
+          Baixar Roda Certa
+        </a>
+        <p class="file-note">Arquivo APK para instalação no Android</p>
+      </div>
+      <div class="preview">
+        <svg class="map" viewBox="0 0 500 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="500" height="380" fill="#182a3b"/>
+          <g fill="#213a49">
+            <path d="M0 0h125l-28 74-97 31zM336 0h164v91l-89 20-52-42zM0 258l91-34 53 47-30 109H0zM355 274l75-42 70 19v129H364z"/>
+          </g>
+          <g fill="none" stroke="#31495d" stroke-width="7" stroke-linecap="round">
+            <path d="M-20 48L136 91l96-91M36-20l54 139-57 110L-10 253M145-20l-13 128 83 68-14 204M274-20l-21 111 78 46 24 137-6 125M422-20l-61 117 58 78 102 29M-10 159l124-33 90 25 126-23 180 12M-12 305l139-43 120 22 100-29 164 40M91 400l30-95 86-56 59-80"/>
+          </g>
+          <path d="M69 314l71-39 65 9 52-63 53-32 41-88 63-34" fill="none" stroke="#0d1c28" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M69 314l71-39 65 9 52-63 53-32 41-88 63-34" fill="none" stroke="#55d6a3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="69" cy="314" r="9" fill="#55d6a3" stroke="#102331" stroke-width="4"/>
+          <circle cx="414" cy="67" r="9" fill="#55d6a3" stroke="#102331" stroke-width="4"/>
+        </svg>
+        <div class="preview-label">Exemplo de notificação</div>
+        <div class="notice">
+          <div class="notice-app">
+            <svg aria-hidden="true"><use href="#wheel"/></svg>
+            Roda Certa
+          </div>
+          <p class="notice-title">PEGAR CORRIDA</p>
+          <p class="notice-detail">R$ 112,50 · 25 minutos · 12,00 km</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="features-title">
+      <h2 id="features-title">O que o app faz</h2>
+      <p class="section-intro">Um aviso rápido para acompanhar as ofertas do Uber Driver.</p>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </div>
+          <h3>Lê a oferta na tela</h3>
+          <p>Identifica o valor, o tempo e a distância quando os dados da oferta estão visíveis e podem ser reconhecidos.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 20a3 3 0 0 0 6 0"/></svg>
+          </div>
+          <h3>Avisa acima de R$ 80</h3>
+          <p>Envia uma notificação no Android quando reconhece uma corrida com valor superior a R$ 80,00.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7z"/></svg>
+          </div>
+          <h3>Destaca acima de R$ 100</h3>
+          <p>Para ofertas superiores a R$ 100,00, o aviso aparece com o título “PEGAR CORRIDA”.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="setup-title">
+      <div class="setup">
+        <h2 id="setup-title">Como começar</h2>
+        <ol>
+          <li>Baixe e instale o APK no seu Android.</li>
+          <li>Abra o Roda Certa e ative a acessibilidade e as notificações solicitadas.</li>
+          <li>Deixe o Uber Driver visível para que o app possa ler as ofertas.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Roda Certa · A exibição dos avisos depende das permissões e configurações do Android.</footer>
 </body>
 </html>
